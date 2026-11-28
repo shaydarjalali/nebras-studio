@@ -1,4 +1,4 @@
-(()=>{const onMQ=(q,f)=>q.addEventListener?q.addEventListener('change',f):q.addListener(f);const L={fa:{dir:'rtl',eyebrow:'استودیوی رسانه و خلاقیت',enter:'وارد جهان',become:' شوید.',intro:'با اسکرول از میان آسمان حرکت کنید و داستان نبراس را ببینید.',hint:'برای ورود اسکرول کنید ↓',sections:[['درباره نبراس','مرز میان تصویر و تجربه را جابه‌جا می‌کنیم.','نبراس یک استودیوی چندزبانه برای هویت بصری، محتوای سینمایی و کمپین‌های خلاق است.'],['توانایی‌های ما','از جرقه اول تا تجربه نهایی.','هویت و استراتژی برند|فیلم و محتوای سینمایی|کمپین و تجربه دیجیتال'],['حوزه‌های منتخب','سه مسیر خلاق برای ساختن تجربه‌ای ماندگار.','works'],['فرآیند ما','یک مسیر روشن برای ساخت اثری ماندگار.','کشف و تحلیل|جهت‌گیری خلاق|تولید و اجرا|انتشار و ارزیابی'],['پلتفرم آینده نبراس','یک پروژه، بهترین تیم، یک مسیر شفاف.','پروژه را تحلیل می‌کنیم، متخصص مناسب را انتخاب می‌کنیم و تا تحویل نهایی همراه می‌مانیم.'],['ارتباط با ما','چیزی بسازیم که نتوان از کنارش عبور کرد.','contact']]},ar:{dir:'rtl',eyebrow:'استوديو الإعلام والإبداع',enter:'ادخل عالم',become:'.',intro:'مرّر عبر السماء واكتشف قصة نبراس.',hint:'مرّر للأسفل للدخول ↓',sections:[['عن نبراس','نغيّر الحدود بين الصورة والتجربة.','نبراس استوديو متعدد اللغات للهوية البصرية والمحتوى السينمائي والحملات الإبداعية.'],['قدراتنا','من الشرارة الأولى إلى التجربة النهائية.','هوية العلامة واستراتيجيتها|الأفلام والمحتوى|الحملات الرقمية'],['مجالات مختارة','ثلاثة مسارات إبداعية لصناعة تجربة باقية.','works'],['منهجنا','مسار واضح لصناعة أثر دائم.','الاكتشاف والتحليل|التوجه الإبداعي|الإنتاج|النشر والتقييم'],['منصة نبراس المستقبلية','مشروع واحد، أفضل فريق، مسار واضح.','نحلل المشروع ونختار المتخصص المناسب ونرافقه حتى التسليم.'],['تواصل معنا','لنصنع شيئاً لا يمكن تجاهله.','contact']]},en:{dir:'ltr',eyebrow:'MEDIA & CREATIVE STUDIO',enter:'Enter the world of',become:'.',intro:'Scroll through the sky and discover the Nebras story.',hint:'Scroll to enter ↓',sections:[['About Nebras','We move the boundary between image and experience.','Nebras is a multilingual studio for visual identity, cinematic content and creative campaigns.'],['Capabilities','From the first spark to the final experience.','Brand identity & strategy|Film & cinematic content|Digital campaigns'],['Selected fields','Three creative paths toward a lasting experience.','works'],['Our process','A clear path toward lasting impact.','Discover & define|Creative direction|Production|Release & evaluation'],['The future platform','One project, the best team, one clear path.','We analyze the project, select the right specialists and guide final delivery.'],['Contact us','Let’s build something impossible to ignore.','contact']]}};const fadeInOnLoad=img=>{if(img.complete&&img.naturalWidth)return;img.style.opacity='0';const show=()=>{img.style.transition='opacity .5s ease';requestAnimationFrame(()=>{img.style.opacity=''})};img.addEventListener('load',show,{once:true});img.addEventListener('error',show,{once:true})};document.querySelectorAll('.clouds img,.clouds-front img,.brand img').forEach(fadeInOnLoad);const angles=[42,94,146,198,250,302],stage=document.querySelector('.stage'),root=document.documentElement,rail=document.querySelector('.rail');const heroTilt=document.querySelector('.hero-tilt');const mobile = matchMedia('(max-width:760px)');
+(()=>{const onMQ=(q,f)=>q.addEventListener?q.addEventListener('change',f):q.addListener(f);const L={fa:{dir:'rtl',eyebrow:'استودیوی رسانه و خلاقیت',enter:'وارد جهان',become:' شوید.',intro:'با اسکرول از میان آسمان حرکت کنید و داستان نبراس را ببینید.',hint:'برای ورود اسکرول کنید ↓',sections:[['درباره نبراس','مرز میان تصویر و تجربه را جابه‌جا می‌کنیم.','نبراس یک استودیوی چندزبانه برای هویت بصری، محتوای سینمایی و کمپین‌های خلاق است.'],['توانایی‌های ما','از جرقه اول تا تجربه نهایی.','هویت و استراتژی برند|فیلم و محتوای سینمایی|کمپین و تجربه دیجیتال'],['حوزه‌های منتخب','سه مسیر خلاق برای ساختن تجربه‌ای ماندگار.','works'],['فرآیند ما','یک مسیر روشن برای ساخت اثری ماندگار.','کشف و تحلیل|جهت‌گیری خلاق|تولید و اجرا|انتشار و ارزیابی'],['پلتفرم آینده نبراس','یک پروژه، بهترین تیم، یک مسیر شفاف.','پروژه را تحلیل می‌کنیم، متخصص مناسب را انتخاب می‌کنیم و تا تحویل نهایی همراه می‌مانیم.'],['ارتباط با ما','چیزی بسازیم که نتوان از کنارش عبور کرد.','contact']]},ar:{dir:'rtl',eyebrow:'استوديو الإعلام والإبداع',enter:'ادخل عالم',become:'.',intro:'مرّر عبر السماء واكتشف قصة نبراس.',hint:'مرّر للأسفل للدخول ↓',sections:[['عن نبراس','نغيّر الحدود بين الصورة والتجربة.','نبراس استوديو متعدد اللغات للهوية البصرية والمحتوى السينمائي والحملات الإبداعية.'],['قدراتنا','من الشرارة الأولى إلى التجربة النهائية.','هوية العلامة واستراتيجيتها|الأفلام والمحتوى|الحملات الرقمية'],['مجالات مختارة','ثلاثة مسارات إبداعية لصناعة تجربة باقية.','works'],['منهجنا','مسار واضح لصناعة أثر دائم.','الاكتشاف والتحليل|التوجه الإبداعي|الإنتاج|النشر والتقييم'],['منصة نبراس المستقبلية','مشروع واحد، أفضل فريق، مسار واضح.','نحلل المشروع ونختار المتخصص المناسب ونرافقه حتى التسليم.'],['تواصل معنا','لنصنع شيئاً لا يمكن تجاهله.','contact']]},en:{dir:'ltr',eyebrow:'MEDIA & CREATIVE STUDIO',enter:'Enter the world of',become:'.',intro:'Scroll through the sky and discover the Nebras story.',hint:'Scroll to enter ↓',sections:[['About Nebras','We move the boundary between image and experience.','Nebras is a multilingual studio for visual identity, cinematic content and creative campaigns.'],['Capabilities','From the first spark to the final experience.','Brand identity & strategy|Film & cinematic content|Digital campaigns'],['Selected fields','Three creative paths toward a lasting experience.','works'],['Our process','A clear path toward lasting impact.','Discover & define|Creative direction|Production|Release & evaluation'],['The future platform','One project, the best team, one clear path.','We analyze the project, select the right specialists and guide final delivery.'],['Contact us','Let’s build something impossible to ignore.','contact']]}};const fadeInOnLoad=img=>{if(img.complete&&img.naturalWidth)return;img.style.opacity='0';const show=()=>{img.style.transition='opacity .5s ease';requestAnimationFrame(()=>{img.style.opacity=''})};img.addEventListener('load',show,{once:true});img.addEventListener('error',show,{once:true})};document.querySelectorAll('.clouds img,.clouds-front img,.brand img').forEach(fadeInOnLoad);const angles=[42,94,146,198,250,302],stage=document.querySelector('.stage'),root=document.documentElement,rail=document.querySelector('.rail');const heroTilt=document.querySelector('.hero-tilt');const mobile = matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const heroSpin = document.querySelector('#heroSpin');
 const dust = document.querySelector('.dust');
@@ -7,7 +7,8 @@ const panels = angles.map((angle, index) => {
   const panel = document.createElement('article');
   panel.className = 'panel';
   panel.id = 'section-' + (index + 1);
-  panel.inert = true;
+  panel.inert = !mobile.matches;
+  panel.tabIndex = -1;
   stage.append(panel);
 
   const button = document.createElement('button');
@@ -15,6 +16,11 @@ const panels = angles.map((angle, index) => {
   button.style.top = (index * 20) + '%';
   button.setAttribute('aria-controls', panel.id);
   button.addEventListener('click', () => {
+    if (mobile.matches) {
+      panel.scrollIntoView({block: 'start', behavior: 'instant'});
+      panel.focus({preventScroll: true});
+      return;
+    }
     const progress = angle * .88 / 316 + .1;
     const height = root.scrollHeight - innerHeight;
     scrollTo({top: progress * height, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
@@ -25,8 +31,8 @@ const panels = angles.map((angle, index) => {
 });
 
 function createSceneLayers() {
-  const layerCount = reducedMotion.matches ? 1 : mobile.matches ? 3 : 11;
-  const spacing = mobile.matches ? 7.5 : 3.4;
+  const layerCount = reducedMotion.matches ? 1 : 11;
+  const spacing = 3.4;
   const middle = (layerCount - 1) / 2;
   const logo = document.createDocumentFragment();
   for (let i = 0; i < layerCount; i++) {
@@ -44,7 +50,7 @@ function createSceneLayers() {
   heroSpin.replaceChildren(logo);
 
   const particles = document.createDocumentFragment();
-  const particleCount = reducedMotion.matches ? 0 : mobile.matches ? 12 : 24;
+  const particleCount = reducedMotion.matches ? 0 : 24;
   for (let i = 0; i < particleCount; i++) {
     const particle = document.createElement('i');
     particle.style.cssText = [
@@ -60,9 +66,18 @@ function createSceneLayers() {
   dust.replaceChildren(particles);
 }
 
-const sectionIcons=['<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 1 3 6.2M4 12v5h5"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-6 2 2-6z"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.5l6 2.1M21 4 15.4 20l-6.4-6.4M21 4 8.7 13.6"/></svg>'];const THEME_ARIA={fa:'تغییر حالت نمایش',ar:'تبديل الوضع',en:'Toggle theme'};const WORKS={fa:[['کلیپ‌های الهام‌بخش','قرآن و نهج‌البلاغه'],['هویت بصری برند','طراحی و روایت'],['کمپین دیجیتال','شبکه‌های اجتماعی']],ar:[['مقاطع ملهمة','القرآن ونهج البلاغة'],['الهوية البصرية','تصميم وسرد'],['حملات رقمية','منصات التواصل']],en:[['Inspirational clips','Qur’an & Nahj al-Balagha'],['Brand identity','Design & storytelling'],['Digital campaigns','Social platforms']]};const TITLES={fa:'نبراس | استودیوی رسانه و خلاقیت',ar:'نبراس | استوديو الإعلام والإبداع',en:'Nebras | Media & Creative Studio'};function setLang(lang){const d=L[lang];root.lang=lang;root.dir=d.dir;document.title=TITLES[lang];
+const sectionIcons=['<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 1 3 6.2M4 12v5h5"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-6 2 2-6z"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.5l6 2.1M21 4 15.4 20l-6.4-6.4M21 4 8.7 13.6"/></svg>'];const THEME_ARIA={fa:'تغییر حالت نمایش',ar:'تبديل الوضع',en:'Toggle theme'};const WORKS={fa:[['کلیپ‌های الهام‌بخش','قرآن و نهج‌البلاغه'],['هویت بصری برند','طراحی و روایت'],['کمپین دیجیتال','شبکه‌های اجتماعی']],ar:[['مقاطع ملهمة','القرآن ونهج البلاغة'],['الهوية البصرية','تصميم وسرد'],['حملات رقمية','منصات التواصل']],en:[['Inspirational clips','Qur’an & Nahj al-Balagha'],['Brand identity','Design & storytelling'],['Digital campaigns','Social platforms']]};const TITLES={fa:'نبراس | استودیوی رسانه و خلاقیت',ar:'نبراس | استوديو الإعلام والإبداع',en:'Nebras | Media & Creative Studio'};const introCopy = document.querySelector('[data-t="intro"]');
+const mobileIntro = {
+  fa: 'با نبراس، خدمات و مسیر همکاری آشنا شوید.',
+  ar: 'تعرّف إلى نبراس وخدماته وطرق التعاون معه.',
+  en: 'Explore our studio, services, and ways to work together.',
+};
+function updateIntro() {
+  introCopy.textContent = mobile.matches ? mobileIntro[root.lang] : L[root.lang].intro;
+}
+function setLang(lang){const d=L[lang];root.lang=lang;root.dir=d.dir;document.title=TITLES[lang];
 rail.setAttribute('aria-label', {fa:'پیمایش بخش‌ها',ar:'التنقل بين الأقسام',en:'Section navigation'}[lang]);
-document.querySelector('.theme').setAttribute('aria-label',THEME_ARIA[lang]);document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);dots.forEach((dot,i)=>dot.setAttribute('aria-label',d.sections[i][0]));panels.forEach((p,i)=>{const x=d.sections[i];let body=x[2]==='works'?`<div class="works">${WORKS[lang].map((w,n)=>`<article><small>0${n+1}</small><b>${w[0]}</b><small>${w[1]}</small></article>`).join('')}</div>`:x[2]==='contact'?`<div class="socials">
+document.querySelector('.theme').setAttribute('aria-label',THEME_ARIA[lang]);document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);updateIntro();dots.forEach((dot,i)=>dot.setAttribute('aria-label',d.sections[i][0]));panels.forEach((p,i)=>{const x=d.sections[i];let body=x[2]==='works'?`<div class="works">${WORKS[lang].map((w,n)=>`<article><small>0${n+1}</small><b>${w[0]}</b><small>${w[1]}</small></article>`).join('')}</div>`:x[2]==='contact'?`<div class="socials">
 <a href="https://instagram.com/creative_nebras" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><b>${lang==='en'?'Instagram':lang==='ar'?'انستغرام':'اینستاگرام'}</b></a>
 <a href="https://youtube.com/@Nebras_creative" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.3 9.2v5.6l4.9-2.8z" fill="currentColor" stroke="none"/></svg><b>${lang==='en'?'YouTube':lang==='ar'?'يوتيوب':'یوتیوب'}</b></a>
 <a href="https://t.me/nebras_creative" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.5l6 2.1M21 4 15.4 20l-6.4-6.4M21 4 8.7 13.6"/></svg><b>${lang==='en'?'Telegram':lang==='ar'?'تيليغرام':'تلگرام'}</b></a>
@@ -91,11 +106,11 @@ let needsLayout = true;
 const visiblePanels = new Set();
 
 function kick() {
-  if (!raf && !document.hidden) raf = requestAnimationFrame(render);
+  if (!mobile.matches && !raf && !document.hidden) raf = requestAnimationFrame(render);
 }
 
 heroTilt.addEventListener('pointerdown', event => {
-  if (reducedMotion.matches || drag || event.button !== 0) return;
+  if (mobile.matches || reducedMotion.matches || drag || event.button !== 0) return;
   drag = {id: event.pointerId, x: event.clientX, time: performance.now()};
   velocity = 0;
   heroTilt.classList.add('dragging');
@@ -174,7 +189,7 @@ function renderSections() {
 
 function render(now) {
   raf = 0;
-  if (document.hidden) return;
+  if (mobile.matches || document.hidden) return;
   const delta = lastFrame ? Math.min(40, now - lastFrame) : 16;
   lastFrame = now;
   if (needsLayout || current !== target) {
@@ -205,19 +220,78 @@ function render(now) {
 }
 
 function update() {
+  if (mobile.matches) return;
   const height = root.scrollHeight - innerHeight;
   target = height > 0 ? Math.max(0, Math.min(1, scrollY / height)) : 0;
   kick();
 }
 
+const cloudLayers = [
+  [document.querySelector('.cinematic-clouds'), 3],
+  [document.querySelector('.clouds-front'), 2],
+];
+let desktopFonts;
+let desktopReady = false;
+
 function updateScenePreferences() {
+  updateIntro();
+  if (mobile.matches) {
+    if (raf) cancelAnimationFrame(raf);
+    raf = lastFrame = velocity = 0;
+    drag = null;
+    heroTilt.classList.remove('dragging');
+    root.style.removeProperty('--p');
+    root.style.removeProperty('--outro');
+    document.body.classList.remove('outro-end');
+    rail.style.removeProperty('opacity');
+    stage.insertBefore(rail, panels[0]);
+    panels.forEach(panel => {
+      panel.removeAttribute('style');
+      panel.inert = false;
+    });
+    dots.forEach(button => {
+      button.classList.remove('on');
+      button.removeAttribute('aria-current');
+    });
+    activeDot = -1;
+    visiblePanels.clear();
+    heroSpin.replaceChildren();
+    dust.replaceChildren();
+    cloudLayers.forEach(([layer]) => layer.replaceChildren());
+    desktopReady = false;
+    return;
+  }
+
+  document.querySelector('.progress').after(rail);
+  if (!desktopReady) {
+    panels.forEach(panel => { panel.inert = true; });
+    cloudLayers.forEach(([layer, count]) => {
+      for (let index = 0; index < count; index++) {
+        const image = new Image();
+        image.alt = '';
+        image.decoding = 'async';
+        if (!index && layer.classList.contains('cinematic-clouds')) image.fetchPriority = 'high';
+        image.src = 'assets/cloud-cinematic-v1.webp';
+        fadeInOnLoad(image);
+        layer.append(image);
+      }
+    });
+    if (!desktopFonts) {
+      desktopFonts = document.createElement('link');
+      desktopFonts.rel = 'stylesheet';
+      desktopFonts.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&family=El+Messiri:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600&display=swap';
+      document.head.append(desktopFonts);
+    }
+    desktopReady = true;
+  }
   createSceneLayers();
   needsLayout = true;
   update();
+  current = target;
 }
 onMQ(mobile, updateScenePreferences);
 onMQ(reducedMotion, updateScenePreferences);
-(()=>{const fine=matchMedia('(pointer:fine)');const clouds=document.querySelector('.clouds'),dust=document.querySelector('.dust'),cursorEl=document.querySelector('.cursor-glow');let mx=0,my=0,cx=0,cy=0,praf=0;addEventListener('mousemove',e=>{if(reducedMotion.matches||!fine.matches)return;mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5);cursorEl.style.left=e.clientX+'px';cursorEl.style.top=e.clientY+'px';cursorEl.classList.add('show');if(!praf)praf=requestAnimationFrame(ptick)});document.documentElement.addEventListener('mouseleave',()=>cursorEl.classList.remove('show'));document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.rail button,.hero-tilt'))cursorEl.classList.add('big')});document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.rail button,.hero-tilt'))cursorEl.classList.remove('big')});function ptick(){praf=0;if(reducedMotion.matches||!fine.matches){clouds.style.transform='';dust.style.transform='';cx=cy=0;return}cx+=(mx-cx)*.06;cy+=(my-cy)*.06;clouds.style.transform=`translate(${(-cx*22).toFixed(1)}px,${(-cy*14).toFixed(1)}px)`;dust.style.transform=`translate(${(-cx*38).toFixed(1)}px,${(-cy*26).toFixed(1)}px)`;if(Math.abs(mx-cx)>.001||Math.abs(my-cy)>.001)praf=requestAnimationFrame(ptick)}})();document.addEventListener('visibilitychange', () => {
+(()=>{const fine=matchMedia('(pointer:fine)');const clouds=document.querySelector('.clouds'),dust=document.querySelector('.dust'),cursorEl=document.querySelector('.cursor-glow');let mx=0,my=0,cx=0,cy=0,praf=0;addEventListener('mousemove',e=>{if(mobile.matches||reducedMotion.matches||!fine.matches)return;mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5);cursorEl.style.left=e.clientX+'px';cursorEl.style.top=e.clientY+'px';cursorEl.classList.add('show');if(!praf)praf=requestAnimationFrame(ptick)});document.documentElement.addEventListener('mouseleave',()=>cursorEl.classList.remove('show'));document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.rail button,.hero-tilt'))cursorEl.classList.add('big')});document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.rail button,.hero-tilt'))cursorEl.classList.remove('big')});function ptick(){praf=0;if(mobile.matches||reducedMotion.matches||!fine.matches){clouds.style.transform='';dust.style.transform='';cx=cy=0;return}cx+=(mx-cx)*.06;cy+=(my-cy)*.06;clouds.style.transform=`translate(${(-cx*22).toFixed(1)}px,${(-cy*14).toFixed(1)}px)`;dust.style.transform=`translate(${(-cx*38).toFixed(1)}px,${(-cy*26).toFixed(1)}px)`;if(Math.abs(mx-cx)>.001||Math.abs(my-cy)>.001)praf=requestAnimationFrame(ptick)}})();document.addEventListener('visibilitychange', () => {
   document.body.classList.toggle('is-paused', document.hidden);
   if (document.hidden && raf) {
     cancelAnimationFrame(raf);
@@ -233,5 +307,4 @@ addEventListener('resize', () => {
 });
 setLang(root.lang);
 updateScenePreferences();
-current = target;
 })();
