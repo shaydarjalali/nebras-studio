@@ -6,6 +6,7 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
     attribute vec2 uv;
     uniform vec2 viewport;
     uniform float angle;
+    uniform float thickness;
     varying vec2 texCoord;
     varying vec3 facing;
     varying float isFace;
@@ -14,7 +15,7 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
       mat3 yaw = mat3(c,0.,-s, 0.,1.,0., s,0.,c);
       float pitch = -.11;
       mat3 tilt = mat3(1.,0.,0., 0.,cos(pitch),sin(pitch), 0.,-sin(pitch),cos(pitch));
-      vec3 p = tilt * yaw * position;
+      vec3 p = tilt * yaw * vec3(position.xy, position.z * thickness);
       facing = tilt * yaw * normal;
       isFace = abs(normal.z);
       texCoord = uv;
@@ -98,12 +99,14 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
     gl.enable(gl.DEPTH_TEST);
     const viewport=gl.getUniformLocation(program,'viewport'),angle=gl.getUniformLocation(program,'angle');
+    const thickness=gl.getUniformLocation(program,'thickness');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const phone=matchMedia('(max-width:760px), (pointer:coarse)');
     let azimuth=-.52,offset=0,previous=0,frame=0;
     function paint(){
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.uniform1f(angle,azimuth+offset);
+      gl.uniform1f(thickness,phone.matches ? .58 : 1);
       gl.drawArrays(gl.TRIANGLES,0,vertices.length/8);
     }
     function tick(now){

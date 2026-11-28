@@ -254,6 +254,22 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none}
 .emblem-surface{display:block;width:100%;height:100%;pointer-events:none}
 .hero-spin.has-volume{height:min(62svh,490px);width:min(36vw,350px)}
 @media(max-width:760px){
-  .hero-spin.has-volume{height:min(30svh,245px);width:min(45vw,185px)}
+  .hero-spin.has-volume{height:min(27svh,215px);width:min(42vw,170px)}
   .cinematic-clouds img:nth-child(2){transform:translate3d(0,0,22px)}
+}
+
+@keyframes nbras-cloud-near {
+  from {transform:translate3d(-3vw,1vh,0)}
+  to   {transform:translate3d(4vw,-1.8vh,0)}
+}
+@keyframes nbras-cloud-far {
+  from {transform:translate3d(1.8vw,-1vh,0)}
+  to   {transform:translate3d(-2.2vw,1vh,0)}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .cinematic-clouds img:nth-child(1){animation:nbras-cloud-near 25s -9s ease-in-out infinite alternate!important}
+  .cinematic-clouds img:nth-child(2){animation:nbras-cloud-far 39s -18s ease-in-out infinite alternate!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinematic-clouds img,.clouds-front img{animation:none!important}
 }
