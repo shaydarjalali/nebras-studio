@@ -246,10 +246,10 @@ header,.rail,.progress{opacity:calc(1 - var(--outro,0));transition:opacity .5s e
     padding:32px 16px max(32px,env(safe-area-inset-bottom));
     overflow:visible;
     perspective:none;
-    background:radial-gradient(ellipse 350px 320px at 50% 110px,#26395a,transparent),#020711;
+    background:radial-gradient(ellipse 350px 320px at 50% 110px,#26395a,transparent) top center / 100% 440px no-repeat,#020711;
   }
   [data-theme=light] .stage {
-    background:radial-gradient(ellipse 350px 320px at 50% 110px,#f5e6be,transparent),#e5edf4;
+    background:radial-gradient(ellipse 350px 320px at 50% 110px,#f5e6be,transparent) top center / 100% 440px no-repeat,#e5edf4;
   }
   .scene {
     position:static;
@@ -369,4 +369,16 @@ header,.rail,.progress{opacity:calc(1 - var(--outro,0));transition:opacity .5s e
   .panel > :last-child{margin-block-end:0}
   .socials{gap:6px}
   .socials a{padding-inline:10px}
+}
+
+@media (max-width:760px), (hover:none) and (pointer:coarse){
+  .panel{
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 12rem;
+  }
+  .panel:focus-within{content-visibility:visible}
+  #section-2,#section-4{contain-intrinsic-block-size:auto 15rem}
+  #section-3,#section-6{contain-intrinsic-block-size:auto 18rem}
+  .panel-head svg{filter:none}
+  .works article:hover,.socials a:hover{transform:none;box-shadow:none}
 }
