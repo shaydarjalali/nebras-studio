@@ -17,8 +17,8 @@ const panels = angles.map((angle, index) => {
   button.setAttribute('aria-controls', panel.id);
   button.addEventListener('click', () => {
     if (mobile.matches) {
-      panel.scrollIntoView({block: 'start', behavior: 'instant'});
       panel.focus({preventScroll: true});
+      panel.scrollIntoView({block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
       return;
     }
     const progress = angle * .88 / 316 + .1;
@@ -236,6 +236,7 @@ let desktopReady = false;
 function updateScenePreferences() {
   updateIntro();
   if (mobile.matches) {
+    removeEventListener('scroll', update);
     if (raf) cancelAnimationFrame(raf);
     raf = lastFrame = velocity = 0;
     drag = null;
@@ -262,6 +263,7 @@ function updateScenePreferences() {
     return;
   }
 
+  addEventListener('scroll', update, {passive: true});
   document.querySelector('.progress').after(rail);
   if (!desktopReady) {
     panels.forEach(panel => { panel.inert = true; });
@@ -300,7 +302,7 @@ onMQ(reducedMotion, updateScenePreferences);
   lastFrame = 0;
   if (!document.hidden) update();
 });
-addEventListener('scroll', update, {passive: true});
+
 addEventListener('resize', () => {
   needsLayout = true;
   update();

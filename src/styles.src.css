@@ -372,13 +372,7 @@ header,.rail,.progress{opacity:calc(1 - var(--outro,0));transition:opacity .5s e
 }
 
 @media (max-width:760px), (hover:none) and (pointer:coarse){
-  .panel{
-    content-visibility:auto;
-    contain-intrinsic-block-size:auto 12rem;
-  }
-  .panel:focus-within{content-visibility:visible}
-  #section-2,#section-4{contain-intrinsic-block-size:auto 15rem}
-  #section-3,#section-6{contain-intrinsic-block-size:auto 18rem}
+  .panel{touch-action:auto}
   .panel-head svg{filter:none}
   .works article:hover,.socials a:hover{transform:none;box-shadow:none}
 }
