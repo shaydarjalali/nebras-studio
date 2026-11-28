@@ -37,7 +37,8 @@ function createSceneLayers() {
     image.style.transform = 'translate(-50%,-50%) translateZ(' + ((middle - i) * spacing) + 'px)';
     logo.append(image);
   }
-  heroSpin.replaceChildren(logo);
+  heroSpin.querySelectorAll('img').forEach(image => image.remove());
+  heroSpin.prepend(logo);
 
   const particles = document.createDocumentFragment();
   const particleCount = reducedMotion.matches ? 0 : mobile.matches ? 0 : 6;
@@ -87,19 +88,28 @@ heroTilt.addEventListener('pointerdown', event => {
 heroTilt.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId) return;
   angleOffset = drag.initial + (event.clientX - drag.x) * .8;
-  heroTilt.style.transform = 'rotateY(' + angleOffset + 'deg)';
+  if (volume && heroSpin.classList.contains('has-volume')) volume.rotate(angleOffset);
+  else heroTilt.style.transform = 'rotateY(' + angleOffset + 'deg)';
 });
 heroTilt.addEventListener('lostpointercapture', () => { drag = null; });
 
 const intro = document.querySelector('.intro');
 const hint = document.querySelector('.hint');
 const progress = document.querySelector('.progress');
+const farClouds = document.querySelector('.cinematic-clouds');
+const nearClouds = document.querySelector('.clouds-front');
 const closingMark = document.querySelector('.closing-mark');
 const header = document.querySelector('header');
 let previousOutro = -1;
 
 function renderSections() {
   progress.style.transform = 'scaleX(' + current + ')';
+  if (!reducedMotion.matches) {
+    farClouds.style.transform = 'translate3d(0,' + (-current * 14) + 'px,0)';
+    nearClouds.style.transform = 'translate3d(0,' + (-current * 58) + 'px,0)';
+  } else {
+    farClouds.style.transform = nearClouds.style.transform = '';
+  }
   const introProgress = Math.min(1, current * 8);
   intro.style.opacity = 1 - introProgress;
   intro.style.transform = 'translateY(' + (-10 * introProgress) + 'px)';
@@ -140,7 +150,9 @@ function renderSections() {
     const x = reducedMotion.matches ? 0 : offset / 27 * xAmp;
     const y = reducedMotion.matches ? 0 : (1 - focus) * 18;
     const scale = reducedMotion.matches ? 1 : .9 + .1 * focus;
-    panel.style.transform = 'translate(calc(-50% + ' + x.toFixed(1) + 'px), calc(-50% + ' + y.toFixed(1) + 'px)) scale(' + scale + ')';
+    const yaw = reducedMotion.matches ? 0 : (offset / 27) * (mobile.matches ? 7 : 13);
+    const depth = reducedMotion.matches ? 0 : -95 * (1 - focus);
+    panel.style.transform = 'perspective(880px) translate(calc(-50% + ' + x.toFixed(1) + 'px), calc(-50% + ' + y.toFixed(1) + 'px)) translateZ(' + depth.toFixed(1) + 'px) rotateY(' + yaw.toFixed(1) + 'deg) scale(' + scale + ')';
   });
 
   const nextDot = panels.findIndex(panel => !panel.inert);
@@ -174,6 +186,8 @@ document.addEventListener('visibilitychange', () => {
 });
 addEventListener('scroll', update, {passive:true});
 addEventListener('resize', update);
+let volume = null;
 setLang(root.lang);
 configure();
+if (window.mountEmblem) window.mountEmblem(heroSpin).then(result => {volume=result}).catch(() => {});
 })();
