@@ -10,12 +10,14 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
     varying vec2 texCoord;
     varying vec3 facing;
     varying float isFace;
+    varying vec3 depthAxis;
     void main() {
       float c = cos(angle), s = sin(angle);
       mat3 yaw = mat3(c,0.,-s, 0.,1.,0., s,0.,c);
       float pitch = -.11;
       mat3 tilt = mat3(1.,0.,0., 0.,cos(pitch),sin(pitch), 0.,-sin(pitch),cos(pitch));
       vec3 p = tilt * yaw * vec3(position.xy, position.z * thickness);
+      depthAxis = tilt * yaw * vec3(0.,0.,1.);
       facing = tilt * yaw * normal;
       isFace = abs(normal.z);
       texCoord = uv;
@@ -28,6 +30,7 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
     varying vec2 texCoord;
     varying vec3 facing;
     varying float isFace;
+    varying vec3 depthAxis;
     void main() {
       vec3 n = normalize(facing);
       vec3 light = normalize(vec3(-.54,.7,1.));
@@ -38,13 +41,40 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
         if(face.a<.48) discard;
         gl_FragColor = vec4(face.rgb*(.78+.23*diffuse)+vec3(.10,.075,.035)*shine,1.);
       }else{
-        float reflected = abs(dot(n,light));
-        float bevel = cos((texCoord.x-.5)*6.283)*.055;
-        vec3 brass = mix(vec3(.27,.12,.025),vec3(.89,.61,.23),reflected);
-        gl_FragColor = vec4(brass + bevel + vec3(.46,.32,.13)*shine,1.);
+        float rounded = (smoothstep(.72,1.,texCoord.x)-smoothstep(.72,1.,1.-texCoord.x))*.42;
+        vec3 edgeNormal = normalize(n + depthAxis*rounded);
+        float illumination = .5 + .5*dot(edgeNormal,light);
+        float glint = pow(max(dot(edgeNormal,normalize(light+vec3(0.,0.,1.))),0.),14.);
+        vec3 goldEdge = mix(vec3(.30,.16,.055),vec3(.73,.47,.18),illumination);
+        gl_FragColor = vec4(goldEdge + vec3(.22,.17,.075)*glint,1.);
       }
     }`;
-  function geometry(model) {
+  function geometry(model, image) {
+    // Sample the source silhouette once so adjacent wall segments share lighting.
+    const mask = document.createElement('canvas');
+    mask.width = image.width;
+    mask.height = image.height;
+    const ctx = mask.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    const pixels = ctx.getImageData(0, 0, mask.width, mask.height).data;
+    function wallNormal(u, v, fallback) {
+      const x = Math.round(u * (mask.width - 1));
+      const y = Math.round(v * (mask.height - 1));
+      let nx = 0, ny = 0;
+      for (let dy = -4; dy <= 4; dy++) {
+        for (let dx = -4; dx <= 4; dx++) {
+          const ix = x + dx, iy = y + dy;
+          if (ix < 0 || iy < 0 || ix >= mask.width || iy >= mask.height) continue;
+          const weight = (25 - dx*dx - dy*dy);
+          if (weight <= 0) continue;
+          const alpha = pixels[4*(iy*mask.width+ix)+3] * weight;
+          nx -= dx * alpha;
+          ny += dy * alpha;
+        }
+      }
+      const length = Math.hypot(nx, ny);
+      return length ? [nx/length, ny/length, 0] : fallback;
+    }
     const data = [];
     const depth = .135;
     function vertex(x,y,z,n,u,v) { data.push(x,y,z,...n,u,v); }
@@ -62,8 +92,10 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
       const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
       if(!length) continue;
       const n=[dy/length,-dx/length,0];
+      const na = wallNormal(coord(0), coord(2), n);
+      const nb = wallNormal(coord(4), coord(6), n);
       for (const [p,z] of [[a,-1],[a,1],[b,1],[a,-1],[b,1],[b,-1]]) {
-        vertex(...p,z*depth,n,(z+1)/2,0);
+        vertex(...p,z*depth,p === a ? na : nb,(z+1)/2,0);
       }
     }
     return new Float32Array(data);
@@ -85,7 +117,7 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
     const image=new Image();image.src=emblemModel.texture;await image.decode();
     gl.useProgram(program);
-    const vertices=geometry(emblemModel);
+    const vertices=geometry(emblemModel,image);
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
     for(const [name,size,offset] of [['position',3,0],['normal',3,12],['uv',2,24]]){
@@ -106,7 +138,7 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
     function paint(){
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.uniform1f(angle,azimuth+offset);
-      gl.uniform1f(thickness,phone.matches ? .58 : 1);
+      gl.uniform1f(thickness,phone.matches ? .48 : .66);
       gl.drawArrays(gl.TRIANGLES,0,vertices.length/8);
     }
     function tick(now){
