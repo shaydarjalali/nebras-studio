@@ -38,7 +38,7 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
       float shine = pow(max(dot(n,normalize(light+vec3(0.,0.,1.))),0.),24.);
       if(isFace>.5){
         vec4 face = texture2D(gold,texCoord);
-        if(face.a<.48) discard;
+        face.rgb = mix(vec3(.67,.43,.13),face.rgb,smoothstep(.05,.50,face.a));
         gl_FragColor = vec4(face.rgb*(.78+.23*diffuse)+vec3(.10,.075,.035)*shine,1.);
       }else{
         float rounded = (smoothstep(.72,1.,texCoord.x)-smoothstep(.72,1.,1.-texCoord.x))*.42;
@@ -79,16 +79,21 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
     const depth = .135;
     function vertex(x,y,z,n,u,v) { data.push(x,y,z,...n,u,v); }
     const xy = (u,v) => [(2*u-1)*model.aspect,1-2*v];
-    for (const sign of [-1,1]) {
-      for (const [u,v] of [[0,0],[0,1],[1,1],[0,0],[1,1],[1,0]]) {
-        vertex(...xy(u,v),sign*depth,[0,0,sign],u,v);
-      }
-    }
     const bytes = Uint8Array.from(atob(model.contour),c=>c.charCodeAt(0));
     const segments = new DataView(bytes.buffer);
+    const bands = new Map();
+    const levels = new Set();
     for(let i=0;i<bytes.length;i+=8){
       const coord = offset => segments.getUint16(i+offset,true)/4095;
       const a = xy(coord(0),coord(2)), b = xy(coord(4),coord(6));
+      const u0=coord(0), v0=coord(2), u1=coord(4), v1=coord(6);
+      if (v0 !== v1) {
+        const start=Math.min(v0,v1), end=Math.max(v0,v1);
+        const edge={end, xAt:y => u0+(y-v0)*(u1-u0)/(v1-v0)};
+        if (!bands.has(start)) bands.set(start,[]);
+        bands.get(start).push(edge);
+        levels.add(start); levels.add(end);
+      }
       const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
       if(!length) continue;
       const n=[dy/length,-dx/length,0];
@@ -96,6 +101,25 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
       const nb = wallNormal(coord(4), coord(6), n);
       for (const [p,z] of [[a,-1],[a,1],[b,1],[a,-1],[b,1],[b,-1]]) {
         vertex(...p,z*depth,p === a ? na : nb,(z+1)/2,0);
+      }
+    }
+    // Cap the very same contour that generated the walls. Even/odd spans
+    // keep counters open in the lettering, including on the back face.
+    const rows=Array.from(levels).sort((a,b)=>a-b);
+    let active=[];
+    for(let i=0;i+1<rows.length;i++){
+      const top=rows[i], bottom=rows[i+1], mid=(top+bottom)/2;
+      active=active.filter(edge=>edge.end>top).concat(bands.get(top)||[]);
+      active.sort((a,b)=>a.xAt(mid)-b.xAt(mid));
+      for(let j=0;j+1<active.length;j+=2){
+        const left=active[j], right=active[j+1];
+        const tl=[left.xAt(top),top], tr=[right.xAt(top),top];
+        const bl=[left.xAt(bottom),bottom], br=[right.xAt(bottom),bottom];
+        for(const sign of [-1,1]){
+          for(const [u,v] of [tl,bl,br,tl,br,tr]){
+            vertex(...xy(u,v),sign*depth,[0,0,sign],u,v);
+          }
+        }
       }
     }
     return new Float32Array(data);
@@ -138,7 +162,7 @@ const emblemModel = {"texture":"data:image/webp;base64,UklGRvarAABXRUJQVlA4WAoAA
     function paint(){
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.uniform1f(angle,azimuth+offset);
-      gl.uniform1f(thickness,phone.matches ? .48 : .66);
+      gl.uniform1f(thickness,phone.matches ? .58 : 1);
       gl.drawArrays(gl.TRIANGLES,0,vertices.length/8);
     }
     function tick(now){
