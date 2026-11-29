@@ -42,14 +42,25 @@ function createSceneLayers() {
   dust.replaceChildren(particles);
 }
 
-const sectionIcons=['<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 1 3 6.2M4 12v5h5"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-6 2 2-6z"/></svg>','<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.5l6 2.1M21 4 15.4 20l-6.4-6.4M21 4 8.7 13.6"/></svg>'];const THEME_ARIA={fa:'تغییر حالت نمایش',ar:'تبديل الوضع',en:'Toggle theme'};const WORKS={fa:[['کلیپ‌های الهام‌بخش','قرآن و نهج‌البلاغه'],['هویت بصری برند','طراحی و روایت'],['کمپین دیجیتال','شبکه‌های اجتماعی']],ar:[['مقاطع ملهمة','القرآن ونهج البلاغة'],['الهوية البصرية','تصميم وسرد'],['حملات رقمية','منصات التواصل']],en:[['Inspirational clips','Qur’an & Nahj al-Balagha'],['Brand identity','Design & storytelling'],['Digital campaigns','Social platforms']]};function setLang(lang){const d=L[lang];root.lang=lang;root.dir=d.dir;
+const THEME_ARIA={fa:'تغییر حالت نمایش',ar:'تبديل الوضع',en:'Toggle theme'};const WORKS={fa:[['کلیپ‌های الهام‌بخش','قرآن و نهج‌البلاغه'],['هویت بصری برند','طراحی و روایت'],['کمپین دیجیتال','شبکه‌های اجتماعی']],ar:[['مقاطع ملهمة','القرآن ونهج البلاغة'],['الهوية البصرية','تصميم وسرد'],['حملات رقمية','منصات التواصل']],en:[['Inspirational clips','Qur’an & Nahj al-Balagha'],['Brand identity','Design & storytelling'],['Digital campaigns','Social platforms']]};const actionLabels = {
+  fa: ['خدمات استودیو', 'شروع همکاری'],
+  ar: ['خدمات الاستوديو', 'ابدأ مشروعاً'],
+  en: ['Studio services', 'Start a project'],
+};
+const shortcuts = Array.from(document.querySelectorAll('[data-destination]'));
+shortcuts.forEach(button => {
+  button.addEventListener('click', () => dots[Number(button.dataset.destination)].click());
+});
+function setLang(lang){
+  shortcuts.forEach((button,i) => { button.textContent = actionLabels[lang][i]; });
+const d=L[lang];root.lang=lang;root.dir=d.dir;
 rail.setAttribute('aria-label', {fa:'پیمایش بخش‌ها',ar:'التنقل بين الأقسام',en:'Section navigation'}[lang]);
-document.querySelector('.theme').setAttribute('aria-label',THEME_ARIA[lang]);document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);dots.forEach((dot,i)=>dot.setAttribute('aria-label',d.sections[i][0]));panels.forEach((p,i)=>{const x=d.sections[i];let body=x[2]==='works'?`<div class="works">${WORKS[lang].map((w,n)=>`<article><small>0${n+1}</small><b>${w[0]}</b><small>${w[1]}</small></article>`).join('')}</div>`:x[2]==='contact'?`<div class="socials">
+document.querySelector('.theme').setAttribute('aria-label',THEME_ARIA[lang]);document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);dots.forEach((dot,i)=>dot.setAttribute('aria-label',d.sections[i][0]));panels.forEach((p,i)=>{const x=d.sections[i];let body=x[2]==='works'?`<div class="works">${WORKS[lang].map(w=>`<article><b>${w[0]}</b><small>${w[1]}</small></article>`).join('')}</div>`:x[2]==='contact'?`<div class="socials">
 <a href="https://instagram.com/creative_nebras" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><b>${lang==='en'?'Instagram':lang==='ar'?'انستغرام':'اینستاگرام'}</b></a>
 <a href="https://youtube.com/@Nbras_creative" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.3 9.2v5.6l4.9-2.8z" fill="currentColor" stroke="none"/></svg><b>${lang==='en'?'YouTube':lang==='ar'?'يوتيوب':'یوتیوب'}</b></a>
 <a href="https://t.me/nebras_creative" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.5l6 2.1M21 4 15.4 20l-6.4-6.4M21 4 8.7 13.6"/></svg><b>${lang==='en'?'Telegram':lang==='ar'?'تيليغرام':'تلگرام'}</b></a>
 <a href="mailto:creative.nebras@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><b>${lang==='en'?'Email':lang==='ar'?'البريد':'ایمیل'}</b></a>
-</div><a class="cta" href="mailto:creative.nebras@gmail.com">${lang==='en'?'Start a project':lang==='ar'?'ابدأ مشروعاً':'شروع همکاری'}</a>`:x[2].includes('|')?`<ul>${x[2].split('|').map(v=>`<li>${v}</li>`).join('')}</ul>`:`<p>${x[2]}</p>`;p.innerHTML=`<div class="panel-head">${sectionIcons[i]}<small>0${i+1} / NBRAS</small></div><h2>${x[0]}</h2><p>${x[1]}</p>${body}`});languageButtons.forEach(button => {
+</div><a class="cta" href="mailto:creative.nebras@gmail.com">${lang==='en'?'Start a project':lang==='ar'?'ابدأ مشروعاً':'شروع همکاری'}</a>`:x[2].includes('|')?`<ul>${x[2].split('|').map(v=>`<li>${v}</li>`).join('')}</ul>`:`<p>${x[2]}</p>`;p.innerHTML=`<h2>${x[0]}</h2><p>${x[1]}</p>${body}`});languageButtons.forEach(button => {
   const active = button.dataset.lang === lang;
   button.classList.toggle('on', active);
   button.setAttribute('aria-pressed', String(active));
@@ -107,6 +118,7 @@ function renderSections() {
   }
   const introProgress = Math.min(1, current * 8);
   intro.style.opacity = 1 - introProgress;
+  intro.inert = introProgress >= .96;
   intro.style.transform = 'translateY(' + (-10 * introProgress) + 'px)';
   hint.style.opacity = Math.max(0, 1 - current * 12);
   const angle = Math.max(0, (current - .1) / .88 * 316);
